@@ -186,7 +186,23 @@ To browse the legacy CFML screens directly: `http://localhost:8080/legacy/ticket
 
 ## Screenshots
 
-_Add screenshots of the dashboard, ticket detail, migration tracker, and legacy vs modern comparison here before publishing._
+**Dashboard** — KPIs, SLA compliance, migration snapshot, legacy risk score, and recent audit activity.
+![Modernization Command Center dashboard](docs/screenshots/dashboard.png)
+
+**Ticket Queue** — searchable, filterable, with SLA breach indicators.
+![Ticket queue table](docs/screenshots/tickets.png)
+
+**Ticket Detail** — comments, approval state, and an audit-logged status update panel.
+![Ticket detail view](docs/screenshots/ticket-detail.png)
+
+**Migration Tracker** — status board, risk filters, and live progress chart.
+![Migration tracker with progress donut chart](docs/screenshots/migration-tracker.png)
+
+**Legacy vs Modern** — side-by-side before/after comparison per screen.
+![Legacy vs modern comparison](docs/screenshots/legacy-compare.png)
+
+**Legacy CFML screen** — the actual server-rendered `legacy/tickets.cfm`, preserved as-is for comparison.
+![Legacy CFML ticket queue screen](docs/screenshots/legacy-cfml-screen.png)
 
 ## Resume bullet
 
