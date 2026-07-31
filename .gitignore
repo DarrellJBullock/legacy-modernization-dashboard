@@ -10,6 +10,7 @@ frontend/dist/
 frontend/.vite/
 *.log
 npm-debug.log*
+*.tsbuildinfo
 
 # CFML / CommandBox
 backend/.cfconfig.json
