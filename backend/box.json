@@ -1,0 +1,28 @@
+{
+  "name": "legacy-modernization-dashboard-backend",
+  "version": "1.0.0",
+  "author": "AcmeOps Modernization Team",
+  "location": "",
+  "slug": "legacy-modernization-dashboard-backend",
+  "shortDescription": "Simulated ColdFusion/CFML backend for the AcmeOps Legacy Modernization Dashboard portfolio project.",
+  "type": "cfml-server",
+  "engines": [
+    {
+      "type": "lucee",
+      "version": "5"
+    }
+  ],
+  "dependencies": {},
+  "devDependencies": {
+    "testbox": "^5"
+  },
+  "scripts": {
+    "start": "server start",
+    "stop": "server stop"
+  },
+  "ignore": [
+    "**/.git",
+    "**/.env",
+    "tests/**"
+  ]
+}

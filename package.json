@@ -1,0 +1,26 @@
+{
+  "name": "legacy-modernization-dashboard",
+  "private": true,
+  "version": "1.0.0",
+  "description": "AcmeOps Legacy Modernization Dashboard - a ColdFusion-to-React modernization case study.",
+  "scripts": {
+    "dev": "npm run frontend:dev",
+    "build": "npm run frontend:build",
+    "lint": "npm run --prefix frontend lint",
+    "test": "echo 'See backend/tests/README.md for the recommended TestBox setup.'",
+
+    "frontend:install": "npm install --prefix frontend",
+    "frontend:dev": "npm run dev --prefix frontend",
+    "frontend:build": "npm run build --prefix frontend",
+
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down",
+    "db:reset": "docker compose down -v && docker compose up -d postgres",
+
+    "backend:logs": "docker compose logs -f cfml-api",
+    "backend:shell": "docker compose exec cfml-api /bin/bash",
+
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down"
+  }
+}

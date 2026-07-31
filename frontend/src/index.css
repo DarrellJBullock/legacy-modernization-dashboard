@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  html, body {
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply bg-base-950 text-slate-100;
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(76, 141, 255, 0.10), transparent 40%),
+      radial-gradient(circle at 88% 14%, rgba(155, 107, 255, 0.09), transparent 42%),
+      radial-gradient(circle at 50% 100%, rgba(45, 212, 191, 0.06), transparent 50%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    @apply bg-accent-blue/30 text-white;
+  }
+
+  :focus-visible {
+    outline: 2px solid #4c8dff;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-base-800/60 border border-base-600/60 backdrop-blur-sm shadow-glass rounded-xl;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #28334a transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: #28334a;
+    border-radius: 9999px;
+  }
+}

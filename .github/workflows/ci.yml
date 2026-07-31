@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  frontend:
+    name: Frontend build & lint
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Type-check & build
+        run: npm run build
+
+  sql-lint:
+    name: SQL sanity check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify SQL migration files exist and are non-empty
+        run: |
+          for f in backend/sql/001_schema.sql backend/sql/002_seed.sql backend/sql/003_views.sql backend/sql/004_indexes.sql; do
+            if [ ! -s "$f" ]; then
+              echo "Missing or empty migration file: $f"
+              exit 1
+            fi
+          done

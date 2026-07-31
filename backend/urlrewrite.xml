@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE urlrewrite PUBLIC "-//tuckey.org//DTD UrlRewrite 4.0//EN" "http://www.tuckey.org/res/dtds/urlrewrite4.0.dtd">
+<!--
+    Front-controller rewrite for the /api/* REST-style dispatcher.
+
+    Requests for real files (.cfm, .cfc, static assets) pass through
+    untouched, so the legacy screens under /legacy/*.cfm keep working with
+    normal URLs. Anything else - specifically /api/* - is forwarded to
+    index.cfm with the original path preserved as PATH_INFO, which
+    Application.cfc's onRequestStart reads to route into api/router.cfm.
+-->
+<urlrewrite>
+    <rule>
+        <condition type="request-uri" operator="notequal">^/index\.cfm.*$</condition>
+        <condition type="request-uri" operator="notequal">^/.*\.(cfm|cfc|css|js|mjs|png|jpg|jpeg|gif|ico|svg|woff2?|map)$</condition>
+        <from>^/(.*)$</from>
+        <to type="forward">/index.cfm/$1</to>
+    </rule>
+</urlrewrite>
