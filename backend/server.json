@@ -14,5 +14,10 @@
     "app":{
         "cfengine":"lucee@5"
     },
-    "cfengine":"lucee@5"
+    "cfengine":"lucee@5",
+    "JVM":{
+        "heapSize":180,
+        "minHeapSize":64,
+        "args":"-XX:MaxMetaspaceSize=80m -XX:+UseSerialGC"
+    }
 }

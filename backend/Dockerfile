@@ -20,7 +20,8 @@ COPY . .
 
 ENV CFML_PORT=8080 \
     PORT=8080 \
-    BOX_SERVER_PROFILE=production
+    BOX_SERVER_PROFILE=production \
+    BOX_JAVA_ARGS="-Xmx256m -XX:MaxMetaspaceSize=80m -XX:+UseSerialGC"
 
 # Warm up Lucee's CFML compilation cache at build time. A cold JVM boot plus
 # first-time compilation of every .cfc/.cfm can take 5+ minutes on a
